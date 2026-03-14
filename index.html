@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <title>iPad Pencil Input Demo</title>
+  <meta name="description" content="Live demo of Apple Pencil / pen pointer input in the browser: pressure, tilt, hover and stroke capture.">
+  <link rel="canonical" href="https://gustav1338.github.io/pencil-demo/">
+  <meta property="og:title" content="iPad Pencil Input Demo">
+  <meta property="og:description" content="Live demo of Apple Pencil / pen pointer input in the browser: pressure, tilt, hover and stroke capture.">
+  <meta property="og:image" content="https://gustav1338.github.io/pencil-demo/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://gustav1338.github.io/pencil-demo/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <h1>iPad Pencil Input Demo</h1>
+      <p class="lede">If your browser exposes stylus data, this page will show it live: <strong>pointer type</strong>, <strong>pressure</strong>, <strong>tilt</strong>, <strong>twist</strong>, <strong>altitude</strong>, <strong>azimuth</strong>, and raw stroke capture.</p>
+      <div class="controls">
+        <button id="clearBtn">Clear</button>
+        <label><input type="checkbox" id="pressureWidth" checked> Pressure affects stroke width</label>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="panel canvas-panel">
+        <canvas id="pad"></canvas>
+      </div>
+      <aside class="panel telemetry">
+        <h2>Live Input</h2>
+        <dl id="stats"></dl>
+        <h2>Notes</h2>
+        <ul>
+          <li>Best case: Safari on iPad with Apple Pencil.</li>
+          <li><code>pointerType === "pen"</code> is the key signal.</li>
+          <li>Pressure should vary from near <code>0</code> to <code>1</code>.</li>
+          <li>Some fields are browser-specific and may read as <code>0</code> or <code>n/a</code>.</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
